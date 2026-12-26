@@ -1055,14 +1055,14 @@ h2 {
   padding: 7px 12px;
 }
 
-.education-achievements {
+.recognition {
   background: #fff;
 }
 
-.education-achievements-container {
+.achievements {
   display: grid;
-  gap: 24px;
-  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .panel {
@@ -1071,27 +1071,12 @@ h2 {
   padding: 34px;
 }
 
-.panel > h3 {
-  border-bottom: 1px solid var(--border);
-  font-size: 1.25rem;
-  margin-bottom: 25px;
-  padding-bottom: 18px;
-}
-
-.education-item,
 .achievement-item {
   align-items: flex-start;
   display: flex;
   gap: 16px;
-  margin-bottom: 23px;
 }
 
-.education-item:last-child,
-.achievement-item:last-child {
-  margin-bottom: 0;
-}
-
-.education-item > span,
 .achievement-item > i {
   align-items: center;
   background: var(--salesforce-cloud);
@@ -1105,12 +1090,6 @@ h2 {
   justify-content: center;
 }
 
-.education-item h4 {
-  font-size: 0.95rem;
-  margin-bottom: 4px;
-}
-
-.education-item p,
 .achievement-item p {
   color: var(--muted);
   font-size: 0.84rem;
@@ -1495,7 +1474,7 @@ footer {
   }
 
   .projects-grid,
-  .education-achievements-container,
+  .achievements,
   .interests-grid {
     grid-template-columns: 1fr;
   }
@@ -1706,50 +1685,29 @@ footer {
   }
 }
 
-/* Header platform switch and Salesforce cloud overview. */
-.experience-toggle {
+/* Header view switch and Salesforce cloud overview. */
+.view-switch {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  border: 1px solid var(--border);
+  gap: 2px;
+  padding: 2px;
   border-radius: 999px;
-  padding: 9px 12px;
-  background: #fff;
+  background: var(--salesforce-cloud);
+}
+.view-switch button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   color: var(--salesforce-navy);
-  font: inherit;
-  font-size: 0.7rem;
-  font-weight: 800;
   cursor: pointer;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 8px 11px;
+  transition: background-color var(--transition), color var(--transition);
 }
-.toggle-track {
-  display: block;
-  width: 36px;
-  height: 22px;
-  border-radius: 999px;
-  background: var(--salesforce-blue);
-  padding: 3px;
-  transition: background-color var(--transition);
-}
-.toggle-thumb {
-  display: block;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 3px #0003;
-  transition: transform var(--transition);
-}
-.experience-toggle[aria-checked="true"] .toggle-track {
-  background: #bc2724;
-}
-.experience-toggle[aria-checked="true"] .toggle-thumb {
-  transform: translateX(14px);
-}
-.experience-toggle[aria-checked="true"] {
-  border-color: #e9b7b6;
-  color: #bc2724;
-}
+.view-switch button:hover { color: var(--salesforce-blue-dark); }
+.view-switch button[aria-pressed="true"] { background: var(--salesforce-blue); color: #fff; }
 .cloud-experience {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1775,14 +1733,12 @@ footer {
   .logo-copy { font-size: 0.8rem; }
   .logo-copy small { display: none; }
   .navbar { gap: 8px; }
-  .experience-toggle { gap: 5px; padding-inline: 8px; }
 }
 @media (max-width: 800px) {
   .brand { margin-right: auto; }
 }
 @media (max-width: 560px) {
   .cloud-experience { grid-template-columns: 1fr; }
-  .experience-toggle { gap: 5px; padding: 8px; font-size: 0.62rem; margin-right: 2px; }
   .brand .logo-copy { display: flex; }
 }
 
@@ -1799,18 +1755,12 @@ footer {
   align-items: flex-start;
   gap: 3px;
 }
-.brand .experience-toggle {
-  margin: 0;
-  padding: 3px 0;
-  gap: 7px;
-  border: 0;
-  border-radius: 5px;
-  background: transparent;
-  font-size: 0.62rem;
-  min-height: 28px;
+@media (max-width: 380px) {
+  .brand { gap: 8px; }
+  .view-switch button { font-size: 0.64rem; padding-inline: 7px; }
 }
 
-/* The platform selection changes the entire portfolio. */
+/* The selected view changes the entire portfolio. */
 [hidden] { display: none !important; }
 body.zoho-mode {
   --salesforce-blue: #bc2724;
@@ -1837,3 +1787,116 @@ body.zoho-mode {
 .zoho-mode .expertise-card:nth-child(3) > i { color: #1974d2; }
 .zoho-mode .expertise-card:nth-child(4) > i { color: #826000; }
 .zoho-mode .contact-card { background: linear-gradient(125deg, #9d2422, #bc2724); }
+body.personal-mode {
+  --salesforce-blue: #0f766e;
+  --salesforce-blue-dark: #0b5a54;
+  --salesforce-navy: #17312f;
+  --salesforce-sky: #0d9488;
+  --salesforce-cloud: #e3f3f0;
+  --surface-soft: #f5f9f8;
+  --border: #d5e3e0;
+  --shadow-sm: 0 8px 24px rgba(23, 49, 47, 0.07);
+  --shadow-lg: 0 24px 60px rgba(23, 49, 47, 0.14);
+}
+.personal-mode .hero { background: linear-gradient(135deg, #f6fbfa 0%, #e3f3f0 58%, #fff 100%); }
+.personal-mode .hero::after { border-color: rgba(15, 118, 110, 0.16); }
+.personal-mode .contact-card { background: linear-gradient(125deg, #0b5a54, #0f766e); }
+
+/* Current builds: what each project is, and how it is put together. */
+.building { background: var(--surface); }
+.building h2 { text-wrap: balance; }
+.build-list { border-top: 1px solid var(--border); }
+.build-item {
+  display: grid;
+  gap: clamp(32px, 6vw, 84px);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  padding: 54px 0;
+  border-bottom: 1px solid var(--border);
+}
+.build-label {
+  color: var(--salesforce-blue-dark);
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.build-label i { margin-right: 6px; }
+.build-intro h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+.build-intro > p:not(.build-label, .build-status) { color: var(--muted); }
+.build-status {
+  color: var(--salesforce-navy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-top: 20px;
+}
+.build-status::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  border: 2px solid var(--salesforce-blue);
+  border-radius: 50%;
+}
+.build-status-live::before { background: #2e844a; border-color: #2e844a; }
+.build-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+.build-links a {
+  color: var(--salesforce-blue-dark);
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 6px 0;
+  text-underline-offset: 5px;
+}
+.build-links a:hover { color: var(--salesforce-navy); }
+.build-links i { font-size: 0.7rem; margin-left: 4px; }
+.build-how h4 { font-size: 1rem; margin-bottom: 20px; }
+.build-steps { counter-reset: build-step; list-style: none; margin-bottom: 26px; }
+.build-steps li {
+  counter-increment: build-step;
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 0 0 20px 46px;
+  position: relative;
+}
+.build-steps li::before {
+  content: counter(build-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--salesforce-cloud);
+  color: var(--salesforce-blue-dark);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 28px;
+  text-align: center;
+}
+.build-steps li:last-child { padding-bottom: 0; }
+.build-steps strong { color: var(--salesforce-navy); }
+@media (max-width: 800px) {
+  .build-item { grid-template-columns: 1fr; padding: 42px 0; }
+}
+
+/* Smaller projects in the Personal view. */
+.more-projects { background: var(--surface-soft); }
+.more-list { display: grid; gap: 0 clamp(32px, 6vw, 84px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.more-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top: 1px solid var(--border);
+  padding: 32px 0 40px;
+}
+.more-meta { color: var(--salesforce-blue-dark); font-size: 0.8rem; font-weight: 800; margin-bottom: 8px; }
+.more-item h3 { font-size: 1.3rem; letter-spacing: -0.02em; margin-bottom: 12px; }
+.more-item > p:not(.more-meta) { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+.more-item .tech-stack { margin-top: 0; }
+.more-item .tech-stack span { background: var(--salesforce-cloud); }
+@media (max-width: 800px) {
+  .more-list { grid-template-columns: 1fr; }
+}

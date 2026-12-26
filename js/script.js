@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     navItems.forEach((item) => item.addEventListener('click', closeMenu));
 
-    // Keep the original Salesforce markup so switching back restores it exactly.
+    // The page's own markup is the Salesforce view. Other views replace parts of it.
     const zohoContent = {
         '.hero-content > .eyebrow': 'Zoho Developer | Bengaluru, India',
         '.hero-content h1': 'Building Zoho solutions that simplify everyday work.',
@@ -55,45 +55,88 @@ document.addEventListener('DOMContentLoaded', () => {
         ].map(([title, tags]) => `<div class="skills-category"><h3>${title}</h3><ul class="skills-list">${tags.map(tag => `<li>${tag}</li>`).join('')}</ul></div>`).join(''),
         '#contact .contact-card > div:first-child > p:last-child': 'Let&#39;s discuss Zoho widgets, Creator applications, Deluge automation, and integrations for your business.'
     };
-    const platformContent = Object.entries(zohoContent).map(([selector, zoho]) => {
-        const element = document.querySelector(selector);
-        return { element, zoho, salesforce: element.innerHTML };
-    });
-    const originalTitle = document.title;
-    const description = document.querySelector('meta[name="description"]');
-    const originalDescription = description.content;
-    const applyPortfolioTheme = (isZoho) => {
-        document.body.classList.toggle('zoho-mode', isZoho);
-        platformContent.forEach(({ element, zoho, salesforce }) => { element.innerHTML = isZoho ? zoho : salesforce; });
-        document.querySelectorAll('.role-card, a[download], #education-achievements').forEach(element => { element.hidden = isZoho; });
-        document.title = isZoho ? 'Mayank Anand | Zoho Developer' : originalTitle;
-        description.content = isZoho ? 'Mayank Anand builds dynamic Zoho widgets, Creator applications, Deluge automations, and third-party integrations.' : originalDescription;
-        document.querySelector('meta[name="theme-color"]').content = isZoho ? '#bc2724' : '#0176d3';
+    const personalContent = {
+        '.hero-content > .eyebrow': 'Personal projects | Bengaluru, India',
+        '.hero-content h1': 'Building my own apps and AI tools.',
+        '.hero-summary': 'A private AI setup that runs on my laptop, an Android app for students, and a news reader that keeps up with AI. Here is what I am making and how each one works.',
+        '.hero-stats': '<div class="stat"><strong>3</strong><span>Local AI models on one laptop</span></div><div class="stat"><strong>2</strong><span>Languages in the Disha app</span></div><div class="stat"><strong>2x</strong><span>Deepwire updates scheduled a day</span></div>',
+        '#contact .contact-card > div:first-child > p:last-child': 'I&#39;m always happy to talk about local AI, Android apps, and small tools that solve a real problem.'
     };
-
+    const description = document.querySelector('meta[name="description"]');
+    // Each view lists what it hides. Anything a view does not replace keeps its Salesforce markup.
+    const views = {
+        salesforce: {
+            content: {},
+            hides: '[data-only="personal"]',
+            title: document.title,
+            description: description.content,
+            themeColor: '#0176d3',
+            hash: ''
+        },
+        zoho: {
+            content: zohoContent,
+            hides: '[data-only="personal"], .role-card, a[download], #recognition',
+            title: 'Mayank Anand | Zoho Developer',
+            description: 'Mayank Anand builds dynamic Zoho widgets, Creator applications, Deluge automations, and third-party integrations.',
+            themeColor: '#bc2724',
+            hash: '#zoho'
+        },
+        personal: {
+            content: personalContent,
+            hides: '.role-card, a[download], #about, #experience, #expertise, #projects, #skills, #recognition',
+            title: 'Mayank Anand | Personal Projects',
+            description: 'Personal projects by Mayank Anand: a private AI setup on a Windows laptop, the Disha career guidance app, and the Deepwire AI news reader.',
+            themeColor: '#0f766e',
+            hash: '#personal'
+        }
+    };
+    const swappedElements = [...new Set([...Object.keys(zohoContent), ...Object.keys(personalContent)])].map((selector) => {
+        const element = document.querySelector(selector);
+        return { selector, element, original: element.innerHTML };
+    });
+    const hideableElements = document.querySelectorAll(Object.values(views).map(({ hides }) => hides).join(', '));
+    const viewButtons = [...document.querySelectorAll('.view-switch [data-view]')];
     const platformTabs = [...document.querySelectorAll('[data-platform]')];
-    const experienceToggle = document.getElementById('experience-toggle');
-    const selectPlatform = (selectedTab, focus = false) => {
+    let currentView = 'salesforce';
+
+    const setView = (name) => {
+        const view = views[name];
+        currentView = name;
+        document.body.classList.toggle('zoho-mode', name === 'zoho');
+        document.body.classList.toggle('personal-mode', name === 'personal');
+        swappedElements.forEach(({ selector, element, original }) => { element.innerHTML = view.content[selector] ?? original; });
+        hideableElements.forEach((element) => { element.hidden = element.matches(view.hides); });
+        navItems.forEach((item) => { item.parentElement.hidden = Boolean(document.querySelector(item.hash)?.closest('section')?.hidden); });
+        viewButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === name)));
+        document.title = view.title;
+        description.content = view.description;
+        document.querySelector('meta[name="theme-color"]').content = view.themeColor;
+
+        // The Experience tabs only cover the two platforms.
+        if (name === 'personal') return;
         platformTabs.forEach((tab) => {
-            const selected = tab === selectedTab;
+            const selected = tab.id === `platform-${name}`;
             tab.classList.toggle('active', selected);
             tab.setAttribute('aria-selected', String(selected));
             tab.tabIndex = selected ? 0 : -1;
             document.getElementById(tab.dataset.platform).hidden = !selected;
         });
-        document.querySelector('#experience').classList.toggle('zoho-selected', selectedTab.dataset.platform === 'zoho');
-        experienceToggle?.setAttribute('aria-checked', String(selectedTab.dataset.platform === 'zoho'));
-        applyPortfolioTheme(selectedTab.dataset.platform === 'zoho');
-        if (focus) selectedTab.focus();
+        document.querySelector('#experience').classList.toggle('zoho-selected', name === 'zoho');
     };
-    experienceToggle?.addEventListener('click', () => {
-        const showZoho = experienceToggle.getAttribute('aria-checked') !== 'true';
-        selectPlatform(document.getElementById(showZoho ? 'platform-zoho' : 'platform-salesforce'));
+
+    viewButtons.forEach((button) => button.addEventListener('click', () => {
+        const name = button.dataset.view;
         closeMenu();
-        history.replaceState(null, '', showZoho ? '#zoho' : '#experience');
-    });
+        if (name === currentView) return;
+        // The Personal view has different sections, so start it (and leave it) at the top.
+        const changesSections = name === 'personal' || currentView === 'personal';
+        setView(name);
+        if (changesSections) window.scrollTo({ top: 0, behavior: 'instant' });
+        history.replaceState(null, '', views[name].hash || window.location.pathname + window.location.search);
+    }));
     platformTabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => selectPlatform(tab));
+        const nameOf = (item) => item.id.replace('platform-', '');
+        tab.addEventListener('click', () => setView(nameOf(tab)));
         tab.addEventListener('keydown', (event) => {
             let next;
             if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') next = 1 - index;
@@ -101,19 +144,32 @@ document.addEventListener('DOMContentLoaded', () => {
             if (event.key === 'End') next = platformTabs.length - 1;
             if (next === undefined) return;
             event.preventDefault();
-            selectPlatform(platformTabs[next], true);
+            setView(nameOf(platformTabs[next]));
+            platformTabs[next].focus();
         });
     });
-    const openZohoLink = () => {
-        if (window.location.hash !== '#zoho') return;
-        selectPlatform(document.getElementById('platform-zoho'));
-        document.getElementById('experience').scrollIntoView({ block: 'start' });
+
+    // Links such as #zoho, #personal, or #build-disha open the view that holds them.
+    const openLinkedView = () => {
+        const { hash } = window.location;
+        if (hash === '#zoho') {
+            setView('zoho');
+            document.getElementById('experience').scrollIntoView({ block: 'start' });
+            return;
+        }
+        if (hash === '#personal') {
+            setView('personal');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            return;
+        }
+        const target = document.getElementById(hash.slice(1));
+        if (!target?.closest('section')?.hidden) return;
+        setView(target.closest('[data-only="personal"]') ? 'personal' : 'salesforce');
+        target.scrollIntoView({ block: 'start' });
     };
-    document.querySelector('a[href="#zoho"]')?.addEventListener('click', () => {
-        selectPlatform(document.getElementById('platform-zoho'));
-    });
-    window.addEventListener('hashchange', openZohoLink);
-    openZohoLink();
+    setView('salesforce');
+    window.addEventListener('hashchange', openLinkedView);
+    openLinkedView();
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') closeMenu();
@@ -184,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const revealElements = document.querySelectorAll(
-        '.career-explorer, .expertise-card, .project-card, .skills-category, .panel, .interest-card'
+        '.career-explorer, .expertise-card, .project-card, .build-item, .more-item, .skills-category, .panel, .interest-card'
     );
 
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -202,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
         revealElements.forEach((element) => revealObserver.observe(element));
     }
 
-    const sections = [...document.querySelectorAll('main section[id]')];
+    const sections = [...document.querySelectorAll('main section[id]:not(#building), .build-item[id]')];
 
     if ('IntersectionObserver' in window) {
         const sectionObserver = new IntersectionObserver((entries) => {

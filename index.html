@@ -23,9 +23,11 @@
                     <a href="#top" class="logo-mark" aria-label="Mayank Anand, home">MA</a>
                     <div class="brand-details">
                         <a href="#top" class="logo-copy">Mayank Anand</a>
-                <button id="experience-toggle" class="experience-toggle" type="button" role="switch" aria-checked="false" aria-label="Zoho experience" aria-controls="salesforce-experience zoho">
-                    <span class="toggle-platform">Salesforce</span><span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span><span>Zoho</span>
-                </button>
+                        <div class="view-switch" role="group" aria-label="Choose a portfolio view">
+                            <button type="button" data-view="personal" aria-pressed="false">Personal</button>
+                            <button type="button" data-view="salesforce" aria-pressed="true">Salesforce</button>
+                            <button type="button" data-view="zoho" aria-pressed="false">Zoho</button>
+                        </div>
                     </div>
                 </div>
                 <ul class="nav-links" id="primary-navigation">
@@ -33,6 +35,10 @@
                     <li><a href="#experience">Experience</a></li>
                     <li><a href="#expertise">Expertise</a></li>
                     <li><a href="#projects">Projects</a></li>
+                    <li hidden><a href="#build-ai">Local AI</a></li>
+                    <li hidden><a href="#build-disha">Disha</a></li>
+                    <li hidden><a href="#build-deepwire">Deepwire</a></li>
+                    <li hidden><a href="#more-projects">More projects</a></li>
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
@@ -55,8 +61,9 @@
                     <div class="hero-buttons">
                         <a href="#contact" class="btn">Let&rsquo;s connect <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                         <a href="Mayank_resume.pdf" class="btn btn-outline" download>Download resume <i class="fas fa-download" aria-hidden="true"></i></a>
+                        <a href="#building" class="btn btn-outline" data-only="personal" hidden>See the projects <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
                     </div>
-                    <div class="hero-stats" aria-label="Career highlights">
+                    <div class="hero-stats" aria-label="Highlights">
                         <div class="stat"><strong>8+</strong><span>Years in Salesforce</span></div>
                         <div class="stat"><strong>300K+</strong><span>Portal users supported</span></div>
                         <div class="stat"><strong>95.8%</strong><span>Faster deployments</span></div>
@@ -227,6 +234,130 @@
             </div>
         </section>
 
+        <section id="building" class="building" data-only="personal">
+            <div class="container">
+                <div class="section-title"><p class="eyebrow">Currently building</p><h2>What I&rsquo;m making, and how</h2><p>Three projects of my own, from the problem to the parts that make each one work.</p></div>
+                <div class="build-list">
+                    <article class="build-item" id="build-ai">
+                        <header class="build-intro">
+                            <p class="build-label"><i class="fas fa-laptop-code" aria-hidden="true"></i> Local AI</p>
+                            <h3>Private AI on a Windows laptop</h3>
+                            <p>A local AI setup that runs on a laptop with a 4 GB graphics card, so private questions don&rsquo;t have to leave my machine.</p>
+                            <p class="build-status">Running, still being tuned</p>
+                        </header>
+                        <div class="build-how">
+                            <h4>How I&rsquo;m building it</h4>
+                            <ol class="build-steps">
+                                <li><strong>Fit the models to the hardware.</strong> Ollama runs three small Qwen models. I measured how each one splits between the graphics card and the processor, then matched it to a job: quick chat, detailed work, or research.</li>
+                                <li><strong>Make it easy to reach.</strong> Open WebUI adds a chat window and web research. It is served over a private Tailscale network, not the public internet.</li>
+                                <li><strong>Let the models work together.</strong> I built AI Room, a Python desktop app where local models answer in turn. Claude or Codex can be invited to coordinate them, and nothing goes to the cloud until I confirm it.</li>
+                            </ol>
+                            <div class="tech-stack"><span>Ollama</span><span>Qwen</span><span>Open WebUI</span><span>Python</span><span>Tailscale</span></div>
+                        </div>
+                    </article>
+                    <article class="build-item" id="build-disha">
+                        <header class="build-intro">
+                            <p class="build-label"><i class="fas fa-mobile-alt" aria-hidden="true"></i> Android app &middot; Kasba Labs</p>
+                            <h3>Disha</h3>
+                            <p>Career guidance in Hindi and English for students finishing 10th or 12th in UP, Bihar, and other northern states. I&rsquo;m building it under Kasba Labs.</p>
+                            <p class="build-status">In development, not on Google Play yet</p>
+                            <div class="build-links"><a href="https://github.com/kasbalabs/disha" target="_blank" rel="noopener noreferrer" aria-label="View Disha code on GitHub">View code <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                        </header>
+                        <div class="build-how">
+                            <h4>How I&rsquo;m building it</h4>
+                            <ol class="build-steps">
+                                <li><strong>Work without a connection.</strong> The 24-question test, 13 career profiles, and a guide to 16 scholarships and government schemes all ship inside the app. There is no server to run and no account to create.</li>
+                                <li><strong>Keep the matching explainable.</strong> A Kotlin scoring engine weighs interests (60%), aptitude (25%), and real-life fit such as budget and relocation (15%). Careers a student can&rsquo;t enter yet are filtered out.</li>
+                                <li><strong>Design for budget phones.</strong> The Jetpack Compose interface supports Android 7.0 and later, with a one-time Google Play purchase planned for the full report.</li>
+                            </ol>
+                            <div class="tech-stack"><span>Kotlin</span><span>Jetpack Compose</span><span>Play Billing</span><span>JUnit</span></div>
+                        </div>
+                    </article>
+                    <article class="build-item" id="build-deepwire">
+                        <header class="build-intro">
+                            <p class="build-label"><i class="fas fa-newspaper" aria-hidden="true"></i> AI news aggregator</p>
+                            <h3>Deepwire</h3>
+                            <p>An AI news reader that gathers headlines from labs, research papers, and developer communities, then summarizes the ones worth reading.</p>
+                            <p class="build-status build-status-live">Live, scheduled twice a day</p>
+                            <div class="build-links"><a href="https://mayank9614.github.io/deepwire/" target="_blank" rel="noopener noreferrer">Open Deepwire <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://github.com/mayank9614/deepwire" target="_blank" rel="noopener noreferrer" aria-label="View Deepwire code on GitHub">View code <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                        </header>
+                        <div class="build-how">
+                            <h4>How I&rsquo;m building it</h4>
+                            <ol class="build-steps">
+                                <li><strong>Collect.</strong> A scheduled GitHub Actions job gathers stories from Hacker News, arXiv, Hugging Face, GitHub trending, Reddit links, and AI lab blogs.</li>
+                                <li><strong>Clean and rank.</strong> Repeated links and near-identical headlines are merged. A language model then scores what is left, and quotas stop any one type of source from taking over.</li>
+                                <li><strong>Summarize and publish.</strong> Up to 12 new stories per run become a short digest on a static site and an RSS feed. The summarizer can use a cloud model or my local Ollama setup.</li>
+                            </ol>
+                            <div class="tech-stack"><span>Node.js</span><span>GitHub Actions</span><span>GitHub Pages</span><span>LLM APIs</span><span>RSS</span></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="more-projects" class="more-projects" data-only="personal">
+            <div class="container">
+                <div class="section-title"><p class="eyebrow">From my GitHub</p><h2>More things I&rsquo;ve built</h2><p>Smaller projects, newest first.</p></div>
+                <div class="more-list">
+                    <article class="more-item">
+                        <p class="more-meta">2026 &middot; Web app</p>
+                        <h3>Workout Memory Dashboard</h3>
+                        <p>Logs push, pull, and legs sessions, then uses Gemini to spot plateaus, review each workout, and suggest what to do next time.</p>
+                        <div class="tech-stack"><span>React</span><span>Supabase</span><span>Gemini</span></div>
+                        <div class="build-links"><a href="https://github.com/mayank9614/workout-memory-dashboard" target="_blank" rel="noopener noreferrer" aria-label="View Workout Memory Dashboard code on GitHub">View code <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                    </article>
+                    <article class="more-item">
+                        <p class="more-meta">2026 &middot; Python scripts</p>
+                        <h3>Calibre and KOReader setup</h3>
+                        <p>Sorts new ebooks into folders by genre, cleans up their titles and details, and sends them to a Kindle over Wi-Fi.</p>
+                        <div class="tech-stack"><span>Python</span><span>calibre</span><span>KOReader</span></div>
+                        <div class="build-links"><a href="https://github.com/mayank9614/calibre-koreader-setup" target="_blank" rel="noopener noreferrer" aria-label="View Calibre and KOReader setup code on GitHub">View code <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                    </article>
+                    <article class="more-item">
+                        <p class="more-meta">2025 &middot; Web app</p>
+                        <h3>My Retirement Lifeline</h3>
+                        <p>A retirement calculator for India. It estimates the savings you need from your income, loan payments, and years left to work.</p>
+                        <div class="tech-stack"><span>React</span><span>Vite</span><span>Python</span></div>
+                        <div class="build-links"><a href="https://github.com/mayank9614/RetirementCalculator" target="_blank" rel="noopener noreferrer" aria-label="View My Retirement Lifeline code on GitHub">View code <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                    </article>
+                    <article class="more-item">
+                        <p class="more-meta">2025 &middot; Web app</p>
+                        <h3>Spotify Movie Playlist Search</h3>
+                        <p>Type in a movie to find matching Spotify playlists. It works on desktop and mobile, and keeps your recent searches.</p>
+                        <div class="tech-stack"><span>Node.js</span><span>Express</span><span>Spotify API</span></div>
+                    </article>
+                    <article class="more-item">
+                        <p class="more-meta">2025 &middot; Early build</p>
+                        <h3>Book Recommendation System</h3>
+                        <p>The first version of an app that suggests what to read next from your preferences and reading history.</p>
+                        <div class="tech-stack"><span>React</span><span>Express</span><span>MongoDB</span></div>
+                        <div class="build-links"><a href="https://github.com/mayank9614/book-recommendation-system" target="_blank" rel="noopener noreferrer" aria-label="View Book Recommendation System code on GitHub">View code <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                    </article>
+                    <article class="more-item">
+                        <p class="more-meta">2024 &middot; Telegram bot</p>
+                        <h3>WeatherBot</h3>
+                        <p>Replies with the current weather for a place, using its coordinates or its Weather Union locality ID.</p>
+                        <div class="tech-stack"><span>Python</span><span>Telegram</span><span>Weather Union API</span></div>
+                        <div class="build-links"><a href="https://github.com/mayank9614/TGBot" target="_blank" rel="noopener noreferrer" aria-label="View WeatherBot code on GitHub">View code <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                    </article>
+                    <article class="more-item">
+                        <p class="more-meta">2023 &middot; Chrome extension</p>
+                        <h3>SeeYouLater</h3>
+                        <p>Saves the address of the page you&rsquo;re on to a text file with a timestamp, so you can come back to it later.</p>
+                        <div class="tech-stack"><span>JavaScript</span><span>Chrome extension</span></div>
+                        <div class="build-links"><a href="https://github.com/mayank9614/ChromeExtension_SaveURL" target="_blank" rel="noopener noreferrer" aria-label="View SeeYouLater code on GitHub">View code <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                    </article>
+                    <article class="more-item">
+                        <p class="more-meta">2023 &middot; Java tool</p>
+                        <h3>Web Page Headline Extractor</h3>
+                        <p>Give it a web address and it lists the headlines on that page in a simple table.</p>
+                        <div class="tech-stack"><span>Java</span><span>jsoup</span></div>
+                        <div class="build-links"><a href="https://github.com/mayank9614/URL-headline-reader" target="_blank" rel="noopener noreferrer" aria-label="View Web Page Headline Extractor code on GitHub">View code <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <section id="skills" class="skills">
             <div class="container skills-layout">
                 <div class="section-heading"><p class="eyebrow">Toolkit</p><h2>Skills across the Salesforce lifecycle</h2><p>From component architecture to deployment automation and enterprise integrations.</p></div>
@@ -238,22 +369,13 @@
             </div>
         </section>
 
-        <section id="education-achievements" class="education-achievements">
+        <section id="recognition" class="recognition">
             <div class="container">
-                <div class="section-title"><p class="eyebrow">Background</p><h2>Education & recognition</h2></div>
-                <div class="education-achievements-container">
-                    <div class="education panel">
-                        <h3>Education</h3>
-                        <div class="education-item"><span>B.E.</span><div><h4>BNM Institute of Technology</h4><p>72%</p></div></div>
-                        <div class="education-item"><span>12</span><div><h4>MGM Higher Secondary School</h4><p>CBSE &middot; 83.6%</p></div></div>
-                        <div class="education-item"><span>10</span><div><h4>The Jaintpur Public School</h4><p>CBSE &middot; 9.6 CGPA</p></div></div>
-                    </div>
-                    <div class="achievements panel">
-                        <h3>Recognition</h3>
-                        <div class="achievement-item"><i class="fas fa-trophy" aria-hidden="true"></i><p><strong>Young Champion Award</strong><br>Accenture Bengaluru recognition for Alexa integration and independently supporting the LATAM region.</p></div>
-                        <div class="achievement-item"><i class="fas fa-lightbulb" aria-hidden="true"></i><p><strong>Tech Innovation Award</strong><br>Selected among three teams for the Accenture Bengaluru campus innovation awards.</p></div>
-                        <div class="achievement-item"><i class="fas fa-star" aria-hidden="true"></i><p><strong>Performer of the Month</strong><br>Recognized by the client for delivery and impact.</p></div>
-                    </div>
+                <div class="section-title"><p class="eyebrow">Background</p><h2>Recognition</h2></div>
+                <div class="achievements panel">
+                    <div class="achievement-item"><i class="fas fa-trophy" aria-hidden="true"></i><p><strong>Young Champion Award</strong><br>Accenture Bengaluru recognition for Alexa integration and independently supporting the LATAM region.</p></div>
+                    <div class="achievement-item"><i class="fas fa-lightbulb" aria-hidden="true"></i><p><strong>Tech Innovation Award</strong><br>Selected among three teams for the Accenture Bengaluru campus innovation awards.</p></div>
+                    <div class="achievement-item"><i class="fas fa-star" aria-hidden="true"></i><p><strong>Performer of the Month</strong><br>Recognized by the client for delivery and impact.</p></div>
                 </div>
             </div>
         </section>

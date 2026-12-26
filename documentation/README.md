@@ -1,6 +1,6 @@
 # Portfolio implementation reference
 
-Last reviewed: 2026-09-12
+Last reviewed: 2026-12-26
 
 This document records the portfolio changes completed for Mayank Anand and explains how to maintain, test, deploy, and safely roll them back.
 
@@ -75,6 +75,32 @@ The repeated résumé-card timeline was replaced with a single interactive caree
 - Arrow keys, Home, and End navigate between career tabs.
 - ARIA tab roles, selected states, panel relationships, and focus management are included.
 - Reduced-motion preferences continue to be respected by the site-wide motion rules.
+
+### Personal view
+
+The header switch now offers three views of the portfolio: Personal, Salesforce, and Zoho. The site still opens on Salesforce. The Personal view has its own introduction, theme, and navigation, and shows two sections the other views hide: `#building`, with three current projects and how each is built, and `#more-projects`, with smaller projects from GitHub.
+
+| Link | Opens |
+| --- | --- |
+| `https://mayankanand.dev/` | Salesforce view |
+| `https://mayankanand.dev/#zoho` | Zoho view |
+| `https://mayankanand.dev/#personal` | Personal view |
+| `https://mayankanand.dev/#build-ai`, `#build-disha`, `#build-deepwire` | One project in the Personal view |
+
+Each view is one entry in the `views` object in `js/script.js`: the content it replaces, the elements it hides, and its page title, description, and theme color. Mark an element `data-only="personal"` to show it only in the Personal view.
+
+| Project | Source for the facts on the page |
+| --- | --- |
+| Private AI on a Windows laptop | Local setup notes (no public repository) |
+| Disha, by Kasba Labs | `kasbalabs/disha` README, build files, and content JSON |
+| Deepwire | `mayank9614/deepwire` workflow and `tools/` scripts |
+| Smaller projects | Each repository's README and code |
+
+Add a demo link only after opening the demo, and a code link only when the repository is public and holds no keys or private files.
+
+The Education panel was removed on 2026-12-26. The Recognition awards remain in the Salesforce view.
+
+Update the status line and counts when a project changes, for example when Disha reaches Google Play. Never publish private hostnames, keys, or client work here. Styles are namespaced with `build-` in `css/styles.css`.
 
 ## Career explorer architecture
 
